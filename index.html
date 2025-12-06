@@ -1,0 +1,226 @@
+
+<html lang="en">
+<head>
+    <title>Job Vacancy Application Form</title>
+    <script>
+        // Function to toggle marital-related fields
+        function toggleMaritalFields() {
+            var status = document.getElementById("maritalStatus").value;
+            var wifeField = document.getElementById("wifeField");
+            var wifeContactField = document.getElementById("wifeContactField");
+            var childrenStatus = document.getElementById("childrenStatus");
+            if (status === "married") {
+                wifeField.style.display = "block";
+                wifeContactField.style.display = "block";
+                childrenStatus.style.display = "block";
+            } else {
+                wifeField.style.display = "none";
+                wifeContactField.style.display = "none";
+                childrenStatus.style.display = "none";
+                // Hide children names if visible
+                document.getElementById("childrenNamesField").style.display = "none";
+            }
+        }
+        // Function to toggle children fields
+        function toggleChildrenFields() {
+            var hasChildren = document.getElementById("hasChildren").value;
+            var childrenNamesField = document.getElementById("childrenNamesField");
+            if (hasChildren === "yes") {
+                childrenNamesField.style.display = "block";
+            } else {
+                childrenNamesField.style.display = "none";
+            }
+        }
+        // Function to update district options based on selected province
+        function updateDistricts(selectElement) {
+            var province = selectElement.value;
+            var districtId = selectElement.id.replace("Province", "District"); // e.g., permanentProvince -> permanentDistrict
+            var districtSelect = document.getElementById(districtId);
+            districtSelect.innerHTML = '<option value="">Select District</option>'; // Reset options
+            var districts = {
+                "bagmati": ["Kathmandu", "Lalitpur", "Bhaktapur", "Kavrepalanchok", "Sindhuli", "Ramechhap", "Dolakha", "Sindhupalchok", "Rasuwa", "Nuwakot", "Dhading", "Makwanpur", "Chitwan"],
+                "gandaki": ["Kaski", "Lamjung", "Tanahu", "Syangja", "Parbat", "Manang", "Mustang", "Myagdi", "Baglung", "Nawalparasi East", "Nawalparasi West"],
+                "lumbini": ["Rupandehi", "Kapilvastu", "Arghakhanchi", "Gulmi", "Palpa", "Dang", "Pyuthan", "Rolpa", "Rukum East", "Rukum West", "Banke", "Bardiya"],
+                "karnali": ["Surkhet", "Dailekh", "Salyan", "Jajarkot", "Dolpa", "Jumla", "Kalikot", "Mugu", "Humla"],
+                "sudurpashchim": ["Kailali", "Kanchanpur", "Dadeldhura", "Baitadi", "Darchula", "Achham", "Doti", "Bajhang", "Bajura"],
+                "madhesh": ["Saptari", "Siraha", "Dhanusha", "Mahottari", "Sarlahi", "Rautahat", "Bara", "Parsa", "Sindhuli"],
+                "koshi": ["Taplejung", "Panchthar", "Ilam", "Jhapa", "Morang", "Sunsari", "Dhankuta", "Terhathum", "Sankhuwasabha", "Bhojpur", "Solukhumbu", "Okhaldhunga", "Khotang", "Udayapur"]
+            };
+            if (districts[province]) {
+                districts[province].forEach(function(district) {
+                    var option = document.createElement("option");
+                    option.value = district.toLowerCase();
+                    option.text = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        }
+    </script>
+</head>
+<body bgcolor="red">
+    <h1 align="center">Giri Group Company</h1>
+    <h3 align="center">estd:-2079</h3>
+    <h2 align="center">Job Vacancy Application Form</h2>
+    <p>Please fill out this form who was applicable in the vacancy.</p>
+    <!-- The form starts here -->
+    <form action="#" method="post">
+        
+        <fieldset>
+            <legend>Personal Details</legend>
+            
+            <label for="firstname">First Name:</label><br>
+            <input type="text" id="firstname" name="firstname" required><br><br>
+            
+            <label for="middlename">Middle Name:</label><br>
+            <input type="text" id="middlename" name="middlename"><br><br>
+            
+            <label for="lastname">Last Name:</label><br>
+            <input type="text" id="lastname" name="lastname" required><br><br>
+            
+            <label for="dob">Date of Birth:</label><br>
+            <input type="date" id="dob" name="dob" required><br><br>
+            
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+            
+            <label for="contact">Contact:</label><br>
+            <input type="text" id="contact1" name="contact1" maxlength="10" placeholder="Phone Number" required><br><br>
+        </fieldset>
+        
+        <fieldset>
+            <legend>Family Details</legend>
+            
+            <label for="grandfathername">Grandfather Name:</label><br>
+            <input type="text" id="grandfathername" name="grandfathername" required><br><br>
+            
+            <label for="fathername">Father Name:</label><br>
+            <input type="text" id="fathername" name="fathername" required><br><br>
+            
+            <label for="mothername">Mother Name:</label><br>
+            <input type="text" id="mothername" name="mothername" required><br><br>
+            
+            <label for="maritalStatus">Marital Status:</label><br>
+            <select id="maritalStatus" name="maritalStatus" onchange="toggleMaritalFields()" required>
+                <option value="">-- Select --</option>
+                <option value="single">Single</option>
+                <option value="married">Married</option>
+            </select><br><br>
+            
+            <!-- Wife Name (Hidden by default) -->
+            <div id="wifeField" style="display:none;">
+                <label for="wifename">Wife Name:</label><br>
+                <input type="text" id="wifename" name="wifename"><br><br>
+            </div>
+            
+            <!-- Wife Contact (Hidden by default) -->
+            <div id="wifeContactField" style="display:none;">
+                <label for="wifeContact">Wife Contact:</label><br>
+                <input type="text" id="wifeContact" name="wifeContact" maxlength="10" placeholder="Phone Number"><br><br>
+            </div>
+            
+            <!-- Children Status (Hidden by default) -->
+            <div id="childrenStatus" style="display:none;">
+                <label for="hasChildren">Do you have children?</label><br>
+                <select id="hasChildren" name="hasChildren" onchange="toggleChildrenFields()">
+                    <option value="">-- Select --</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select><br><br>
+            </div>
+            
+            <!-- Children Names (Hidden by default) -->
+            <div id="childrenNamesField" style="display:none;">
+                <label for="sonname">Son's Name:</label><br>
+                <input type="text" id="sonname" name="sonname"><br><br>
+                
+                <label for="daughtername">Daughter's Name:</label><br>
+                <input type="text" id="daughtername" name="daughtername"><br><br>
+            </div>
+        </fieldset>
+        
+        <!-- Permanent Address Section -->
+        <fieldset>
+            <legend>Permanent Address</legend>
+            
+            <label for="permanentProvince">Province:</label><br>
+            <select id="permanentProvince" name="permanentProvince" onchange="updateDistricts(this)">
+                <option value="">Select Province</option>
+                <option value="bagmati">Bagmati</option>
+                <option value="gandaki">Gandaki</option>
+                <option value="lumbini">Lumbini</option>
+                <option value="karnali">Karnali</option>
+                <option value="sudurpashchim">Sudurpashchim</option>
+                <option value="madhesh">Madhesh</option>
+                <option value="koshi">Koshi</option>
+            </select><br><br>
+            
+            <label for="permanentDistrict">District:</label><br>
+            <select id="permanentDistrict" name="permanentDistrict">
+                <option value="">Select Province First</option>
+            </select><br><br>
+            
+            <label for="permanentWard">Ward:</label><br>
+            <input type="text" id="permanentWard" name="permanentWard" pattern="[0-9]{1,2}"><br><br>
+            
+            <label for="permanentTole">Tole:</label><br>
+            <input type="text" id="permanentTole" name="permanentTole"><br><br>
+        </fieldset>
+        
+        <!-- Temporary Address Section -->
+        <fieldset>
+            <legend>Temporary Address</legend>
+            
+            <label for="temporaryProvince">Province:</label><br>
+            <select id="temporaryProvince" name="temporaryProvince" onchange="updateDistricts(this)">
+                <option value="">Select Province</option>
+                <option value="bagmati">Bagmati</option>
+                <option value="gandaki">Gandaki</option>
+                <option value="lumbini">Lumbini</option>
+                <option value="karnali">Karnali</option>
+                <option value="sudurpashchim">Sudurpashchim</option>
+                <option value="madhesh">Madhesh</option>
+                <option value="koshi">Koshi</option>
+            </select><br><br>
+            
+            <label for="temporaryDistrict">District:</label><br>
+            <select id="temporaryDistrict" name="temporaryDistrict">
+                <option value="">Select Province First</option>
+            </select><br><br>
+            
+            <label for="temporaryWard">Ward:</label><br>
+            <input type="text" id="temporaryWard" name="temporaryWard" pattern="[0-9]{1,2}"><br><br>
+            
+            <label for="temporaryTole">Tole:</label><br>
+            <input type="text" id="temporaryTole" name="temporaryTole"><br><br>
+        </fieldset>
+        
+        <!-- Job Details Section -->
+        <fieldset>
+            <legend>Job Details</legend>
+            
+            <label for="position">Position Applying For:</label><br>
+            <select id="position" name="position" required>
+                <option value="">Select a position</option>
+                <option value="software-developer">Software Developer</option>
+                <option value="system-analyst">System Analyst</option>
+                <option value="manager">Manager</option>
+                <option value="other">Other</option>
+            </select><br><br>
+            
+            <label for="skills">Skills:</label><br>
+            <textarea id="skills" name="skills" rows="3" cols="50" placeholder="List your key skills (e.g., programming, communication)..."></textarea><br><br>
+            
+            <label for="qualifications">Qualifications and Experience:</label><br>
+            <textarea id="qualifications" name="qualifications" rows="4" cols="50" placeholder="Describe your skills, education, and experience..."></textarea><br><br>
+        </fieldset>
+        
+        <!-- Important Note -->
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; background-color: #f9f9f9;">
+            <strong>Important Note:</strong> Don't forget to bring your CV, original qualification papers, and any proof of work experience from other companies (such as experience letters or work papers from left companies).
+        </div>
+        
+        <!-- Submit button -->
+        <input type="submit" value="Submit Application">
+    </form>
+</body>
+</html>
